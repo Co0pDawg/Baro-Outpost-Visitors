@@ -39,17 +39,18 @@ Requirements:
    more visitors are in the outpost.
 5. **Bathhouse Attendant Spot** (device catalogue, Leisure, 500 mk and 2 aluminium, needs Leisure research, one per
    outpost). Place it where you want your attendant to stand; it is invisible once installed. Assign a resident as
-   Bathhouse Attendant. Up to 3 visitors come to the spot in turn, then there is a break of about 55 seconds. Each
-   who reaches the spot's room pays you **40 mk** (up to 3 per round, or 6 with 8 or more visitors) and then:
-   - stops in the changing room for a few seconds and puts on a light **Bathhouse Robe** (their own outfit goes in a
-     pocket);
-   - sits on a chair in the sauna room until the break is over;
+   Bathhouse Attendant. Up to 3 visitors come to the spot in turn. Each who reaches the spot's room pays you
+   **40 mk** (up to 3 per round, or 6 with 8 or more visitors) and then:
+   - heads to the changing room and changes into a **Bathhouse Robe**, a tinted copy of the station administrator's
+     outfit (their own outfit goes in a pocket);
+   - sits on a chair in the sauna room until a break of about 55 seconds after the turn's last guest is over;
    - walks to the showers (about 40 seconds, walk included), then sits on a chair in the pool room (about 50
      seconds);
    - takes the robe off and puts their own outfit back on.
 
-   The guests of one turn shower and use the pool together, before the attendant calls the next ones. A step is
-   skipped when its room or chair is missing. The robe is never sold or found anywhere.
+   The guests of one turn shower and use the pool together, before the attendant calls the next ones, so about two
+   and a half minutes pass between a turn's last guest and the next turn's first. A step is skipped when its room or chair is missing. The robe is
+   never sold or found anywhere.
 6. **A sauna session for you.** Talk to the attendant: a session costs **75 mk**, clears drunkenness and lowers
    psychosis by 40.
 7. A staffed spot adds to the outpost's wealth like the DLC's other workstations, more with a higher hospitality
@@ -70,7 +71,8 @@ Requirements:
   room they use up to 3 of its chairs. The DLC's pool chairs stand near the pool floor, so seated guests may be
   mostly under water (not checked in game).
 - The robe swap works for the 21 outfits the visitors arrive in. A guest wearing anything else (another mod's
-  clothes, say) has the robe taken off at the end and is left without outer clothes. A guest still in the robe
+  clothes, say), or nothing, has the robe taken off at the end and is left with no clothes on; any outfit they had
+  stays in a pocket. A guest still in the robe
   when the round ends keeps it; if visitors carry over to the next round (untested), their next bathhouse visit
   swaps it back.
 - Removing the mod (untested): the placed Bartender Spot and Bathhouse Attendant Spot disappear when the save
