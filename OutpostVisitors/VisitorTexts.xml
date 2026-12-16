@@ -10,6 +10,8 @@
   <entitydescription.visitorbarstation>Place it where you want your bartender to stand. It is invisible once installed. A resident assigned here tends bar, selling drinks and other nightclub goods.</entitydescription.visitorbarstation>
   <entityname.visitorbathstation>Bathhouse Attendant Spot</entityname.visitorbathstation>
   <entitydescription.visitorbathstation>Place it where you want your bathhouse attendant to stand. It is invisible once installed. A resident assigned here runs the bathhouse and offers sauna sessions that sober you up and steady your nerves.</entitydescription.visitorbathstation>
+  <entityname.visitorrobe>Bathhouse Robe</entityname.visitorrobe>
+  <entitydescription.visitorrobe>A light robe the bathhouse lends its guests while they use the sauna, showers and pool.</entitydescription.visitorrobe>
   <visitorbath.greeting>Welcome to the bathhouse. Towels are clean, the sauna is hot. What can I do for you?</visitorbath.greeting>
   <visitorbath.session>One sauna session, please. (75 mk)</visitorbath.session>
   <visitorbath.done>You sweat it all out. Your head is clear and your nerves are steadier.</visitorbath.done>

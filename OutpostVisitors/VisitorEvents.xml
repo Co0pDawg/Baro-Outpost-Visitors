@@ -1092,6 +1092,22 @@
     <ScriptedEvent identifier="outpostvisitors_bathhouse">
       <WaitAction time="5"/>
       <TagAction criteria="hullname:sauna" tag="visitorsauna" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <!-- the rest of a bathhouse visit: changing room, showers and pool chairs -->
+      <TagAction criteria="hullname:dressing" tag="visitordressing" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="hullname:shower" tag="visitorshower" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="hullname:pool" tag="visitorpool" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchairany" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchairany" hulltag="visitorpool" minamount="1">
+        <Success>
+          <CheckItemAction targettag="visitorchairany" itemidentifiers="op_cafeteriachair" hulltag="visitorpool" applytagtoitem="visitorpoolchair"/>
+          <TagAction criteria="eventtag:visitorpoolchair" tag="visitorpoolseat1" chooserandom="true" chooserandomexcludingtag="visitorpoolseat" continueifnotargetsfound="true"/>
+          <TagAction criteria="eventtag:visitorpoolseat1" tag="visitorpoolseat" continueifnotargetsfound="true"/>
+          <TagAction criteria="eventtag:visitorpoolchair" tag="visitorpoolseat2" chooserandom="true" chooserandomexcludingtag="visitorpoolseat" continueifnotargetsfound="true"/>
+          <TagAction criteria="eventtag:visitorpoolseat2" tag="visitorpoolseat" continueifnotargetsfound="true"/>
+          <TagAction criteria="eventtag:visitorpoolchair" tag="visitorpoolseat3" chooserandom="true" chooserandomexcludingtag="visitorpoolseat" continueifnotargetsfound="true"/>
+          <TagAction criteria="eventtag:visitorpoolseat3" tag="visitorpoolseat" continueifnotargetsfound="true"/>
+        </Success>
+      </CountTargetsAction>
       <ClearTagAction tag="visitorchair"/>
       <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
       <CountTargetsAction targettag="visitorchair" minamount="1">
@@ -1629,6 +1645,876 @@
         </Success>
       </CountTargetsAction>
       <ClearTagAction tag="visitorbathguest3"/>
+      <!-- last cycle's guests (in a robe): showers, a pool chair, then their own clothes back; every step is skipped when its room or chair is missing -->
+      <ClearTagAction tag="visitorrestored1"/>
+      <ClearTagAction tag="visitorrestored2"/>
+      <ClearTagAction tag="visitorrestored3"/>
+      <CountTargetsAction targettag="visitorbather" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorshower" minamount="1">
+            <Success>
+              <NPCFollowAction npctag="visitorbather" targettag="visitorshower" follow="true" forcewalk="true" priority="66"/>
+              <WaitAction time="40"/>
+              <NPCFollowAction npctag="visitorbather" targettag="visitorshower" follow="false" forcewalk="true" priority="66"/>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather1" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat1" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather1" targettag="visitorpoolseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather2" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat2" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather2" targettag="visitorpoolseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather3" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat3" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather3" targettag="visitorpoolseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorpoolchair" minamount="1">
+            <Success>
+              <WaitAction time="50"/>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather1" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat1" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather1" targettag="visitorpoolseat1" itemcomponentname="Controller" operate="false" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather2" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat2" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather2" targettag="visitorpoolseat2" itemcomponentname="Controller" operate="false" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather3" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitorpoolseat3" minamount="1">
+                <Success>
+                  <NPCOperateItemAction npctag="visitorbather3" targettag="visitorpoolseat3" itemcomponentname="Controller" operate="false" priority="67"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather1" minamount="1">
+            <Success>
+              <!-- events cannot re-wear an item or remember one, so find which of the 21 visitor outfits is in the pocket,
+                   delete it and the robe, and spawn a fresh copy into the clothes slot; the first match wins -->
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="commonerclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="commonerclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="commonerclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="commonerclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="commonerclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="commonerclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes3" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="commonerclothes4">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="commonerclothes4" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes4" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="commonerclothes5">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="commonerclothes5" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes5" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="assistantclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="assistantclothes" amount="1"/>
+                      <SpawnAction itemidentifier="assistantclothes" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="minerclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="minerclothes" amount="1"/>
+                      <SpawnAction itemidentifier="minerclothes" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="crewchiefclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="crewchiefclothes" amount="1"/>
+                      <SpawnAction itemidentifier="crewchiefclothes" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="quartermasterclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="quartermasterclothes" amount="1"/>
+                      <SpawnAction itemidentifier="quartermasterclothes" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="bluejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="bluejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="bluejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="bluejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="orangejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="orangejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="researcherclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="researcherclothes" amount="1"/>
+                      <SpawnAction itemidentifier="researcherclothes" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="captainsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="captainsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="captainsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="captainsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="orangejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="orangejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="doctorsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="doctorsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="doctorsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="doctorsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="vipclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="vipclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes1" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="vipclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="vipclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes2" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather1" itemidentifiers="vipclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather1" itemidentifiers="vipclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes3" targetinventory="visitorbather1" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather1" tag="visitorrestored1" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <!-- no visitor outfit found: take the robe off anyway -->
+              <CountTargetsAction targettag="visitorrestored1" maxamount="0">
+                <Success>
+                  <RemoveItemAction targettag="visitorbather1" itemidentifiers="visitorrobe" amount="5"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather2" minamount="1">
+            <Success>
+              <!-- events cannot re-wear an item or remember one, so find which of the 21 visitor outfits is in the pocket,
+                   delete it and the robe, and spawn a fresh copy into the clothes slot; the first match wins -->
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="commonerclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="commonerclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="commonerclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="commonerclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="commonerclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="commonerclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes3" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="commonerclothes4">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="commonerclothes4" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes4" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="commonerclothes5">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="commonerclothes5" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes5" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="assistantclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="assistantclothes" amount="1"/>
+                      <SpawnAction itemidentifier="assistantclothes" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="minerclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="minerclothes" amount="1"/>
+                      <SpawnAction itemidentifier="minerclothes" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="crewchiefclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="crewchiefclothes" amount="1"/>
+                      <SpawnAction itemidentifier="crewchiefclothes" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="quartermasterclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="quartermasterclothes" amount="1"/>
+                      <SpawnAction itemidentifier="quartermasterclothes" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="bluejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="bluejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="bluejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="bluejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="orangejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="orangejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="researcherclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="researcherclothes" amount="1"/>
+                      <SpawnAction itemidentifier="researcherclothes" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="captainsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="captainsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="captainsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="captainsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="orangejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="orangejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="doctorsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="doctorsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="doctorsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="doctorsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="vipclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="vipclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes1" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="vipclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="vipclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes2" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather2" itemidentifiers="vipclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather2" itemidentifiers="vipclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes3" targetinventory="visitorbather2" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather2" tag="visitorrestored2" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <!-- no visitor outfit found: take the robe off anyway -->
+              <CountTargetsAction targettag="visitorrestored2" maxamount="0">
+                <Success>
+                  <RemoveItemAction targettag="visitorbather2" itemidentifiers="visitorrobe" amount="5"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorbather3" minamount="1">
+            <Success>
+              <!-- events cannot re-wear an item or remember one, so find which of the 21 visitor outfits is in the pocket,
+                   delete it and the robe, and spawn a fresh copy into the clothes slot; the first match wins -->
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="commonerclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="commonerclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="commonerclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="commonerclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="commonerclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="commonerclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes3" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="commonerclothes4">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="commonerclothes4" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes4" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="commonerclothes5">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="commonerclothes5" amount="1"/>
+                      <SpawnAction itemidentifier="commonerclothes5" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="assistantclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="assistantclothes" amount="1"/>
+                      <SpawnAction itemidentifier="assistantclothes" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="minerclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="minerclothes" amount="1"/>
+                      <SpawnAction itemidentifier="minerclothes" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="crewchiefclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="crewchiefclothes" amount="1"/>
+                      <SpawnAction itemidentifier="crewchiefclothes" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="quartermasterclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="quartermasterclothes" amount="1"/>
+                      <SpawnAction itemidentifier="quartermasterclothes" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="bluejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="bluejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="bluejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="bluejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="bluejumpsuit2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="orangejumpsuit1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="orangejumpsuit1" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="researcherclothes">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="researcherclothes" amount="1"/>
+                      <SpawnAction itemidentifier="researcherclothes" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="captainsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="captainsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="captainsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="captainsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="captainsuniform2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="orangejumpsuit2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="orangejumpsuit2" amount="1"/>
+                      <SpawnAction itemidentifier="orangejumpsuit2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="doctorsuniform1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="doctorsuniform1" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="doctorsuniform2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="doctorsuniform2" amount="1"/>
+                      <SpawnAction itemidentifier="doctorsuniform2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="vipclothes1">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="vipclothes1" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes1" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="vipclothes2">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="vipclothes2" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes2" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <CheckItemAction targettag="visitorbather3" itemidentifiers="vipclothes3">
+                    <Success>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                      <RemoveItemAction targettag="visitorbather3" itemidentifiers="vipclothes3" amount="1"/>
+                      <SpawnAction itemidentifier="vipclothes3" targetinventory="visitorbather3" AllowedSlots="InnerClothes"/>
+                      <TagAction criteria="eventtag:visitorbather3" tag="visitorrestored3" continueifnotargetsfound="true"/>
+                    </Success>
+                  </CheckItemAction>
+                </Success>
+              </CountTargetsAction>
+              <!-- no visitor outfit found: take the robe off anyway -->
+              <CountTargetsAction targettag="visitorrestored3" maxamount="0">
+                <Success>
+                  <RemoveItemAction targettag="visitorbather3" itemidentifiers="visitorrobe" amount="5"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorbather"/>
+      <ClearTagAction tag="visitorbather1"/>
+      <ClearTagAction tag="visitorbather2"/>
+      <ClearTagAction tag="visitorbather3"/>
       <ClearTagAction tag="visitorbathstationstaff"/>
       <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
       <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
@@ -1664,6 +2550,20 @@
                       </CheckDataAction>
                       <WaitAction time="3"/>
                       <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                        <Success>
+                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                          <WaitAction time="8"/>
+                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                        </Success>
+                      </CountTargetsAction>
+                      <StatusEffectAction targettag="visitorbathguest1">
+                        <StatusEffect target="This">
+                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                        </StatusEffect>
+                      </StatusEffectAction>
+                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                       <CountTargetsAction targettag="visitorseat1" minamount="1">
                         <Success>
                           <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1699,6 +2599,20 @@
                           </CheckDataAction>
                           <WaitAction time="3"/>
                           <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                            <Success>
+                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                              <WaitAction time="8"/>
+                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                            </Success>
+                          </CountTargetsAction>
+                          <StatusEffectAction targettag="visitorbathguest1">
+                            <StatusEffect target="This">
+                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                            </StatusEffect>
+                          </StatusEffectAction>
+                          <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                          <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                           <CountTargetsAction targettag="visitorseat1" minamount="1">
                             <Success>
                               <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1734,6 +2648,20 @@
                               </CheckDataAction>
                               <WaitAction time="3"/>
                               <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                <Success>
+                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                  <WaitAction time="8"/>
+                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                </Success>
+                              </CountTargetsAction>
+                              <StatusEffectAction targettag="visitorbathguest1">
+                                <StatusEffect target="This">
+                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                </StatusEffect>
+                              </StatusEffectAction>
+                              <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                              <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                               <CountTargetsAction targettag="visitorseat1" minamount="1">
                                 <Success>
                                   <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1769,6 +2697,20 @@
                                   </CheckDataAction>
                                   <WaitAction time="3"/>
                                   <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                    <Success>
+                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                      <WaitAction time="8"/>
+                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                  <StatusEffectAction targettag="visitorbathguest1">
+                                    <StatusEffect target="This">
+                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                    </StatusEffect>
+                                  </StatusEffectAction>
+                                  <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                  <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                   <CountTargetsAction targettag="visitorseat1" minamount="1">
                                     <Success>
                                       <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1804,6 +2746,20 @@
                                       </CheckDataAction>
                                       <WaitAction time="3"/>
                                       <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                        <Success>
+                                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                          <WaitAction time="8"/>
+                                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                      <StatusEffectAction targettag="visitorbathguest1">
+                                        <StatusEffect target="This">
+                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                        </StatusEffect>
+                                      </StatusEffectAction>
+                                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                       <CountTargetsAction targettag="visitorseat1" minamount="1">
                                         <Success>
                                           <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1839,6 +2795,20 @@
                                           </CheckDataAction>
                                           <WaitAction time="3"/>
                                           <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                                            <Success>
+                                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                              <WaitAction time="8"/>
+                                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                          <StatusEffectAction targettag="visitorbathguest1">
+                                            <StatusEffect target="This">
+                                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                            </StatusEffect>
+                                          </StatusEffectAction>
+                                          <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                          <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                           <CountTargetsAction targettag="visitorseat1" minamount="1">
                                             <Success>
                                               <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1874,6 +2844,20 @@
                                               </CheckDataAction>
                                               <WaitAction time="3"/>
                                               <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                <Success>
+                                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                  <WaitAction time="8"/>
+                                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                              <StatusEffectAction targettag="visitorbathguest1">
+                                                <StatusEffect target="This">
+                                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                </StatusEffect>
+                                              </StatusEffectAction>
+                                              <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                              <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                               <CountTargetsAction targettag="visitorseat1" minamount="1">
                                                 <Success>
                                                   <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1909,6 +2893,20 @@
                                                   </CheckDataAction>
                                                   <WaitAction time="3"/>
                                                   <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                    <Success>
+                                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                      <WaitAction time="8"/>
+                                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                  <StatusEffectAction targettag="visitorbathguest1">
+                                                    <StatusEffect target="This">
+                                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                    </StatusEffect>
+                                                  </StatusEffectAction>
+                                                  <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                                  <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                                   <CountTargetsAction targettag="visitorseat1" minamount="1">
                                                     <Success>
                                                       <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -1944,6 +2942,20 @@
                                                       </CheckDataAction>
                                                       <WaitAction time="3"/>
                                                       <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                        <Success>
+                                                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                          <WaitAction time="8"/>
+                                                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                      <StatusEffectAction targettag="visitorbathguest1">
+                                                        <StatusEffect target="This">
+                                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                        </StatusEffect>
+                                                      </StatusEffectAction>
+                                                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather1" continueifnotargetsfound="true"/>
+                                                      <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbather" continueifnotargetsfound="true"/>
                                                       <CountTargetsAction targettag="visitorseat1" minamount="1">
                                                         <Success>
                                                           <CountTargetsAction targettag="visitorbathguest1" minamount="1">
@@ -2014,6 +3026,20 @@
                       </CheckDataAction>
                       <WaitAction time="3"/>
                       <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                        <Success>
+                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                          <WaitAction time="8"/>
+                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                        </Success>
+                      </CountTargetsAction>
+                      <StatusEffectAction targettag="visitorbathguest2">
+                        <StatusEffect target="This">
+                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                        </StatusEffect>
+                      </StatusEffectAction>
+                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                       <CountTargetsAction targettag="visitorseat2" minamount="1">
                         <Success>
                           <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2049,6 +3075,20 @@
                           </CheckDataAction>
                           <WaitAction time="3"/>
                           <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                            <Success>
+                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                              <WaitAction time="8"/>
+                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                            </Success>
+                          </CountTargetsAction>
+                          <StatusEffectAction targettag="visitorbathguest2">
+                            <StatusEffect target="This">
+                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                            </StatusEffect>
+                          </StatusEffectAction>
+                          <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                          <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                           <CountTargetsAction targettag="visitorseat2" minamount="1">
                             <Success>
                               <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2084,6 +3124,20 @@
                               </CheckDataAction>
                               <WaitAction time="3"/>
                               <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                <Success>
+                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                  <WaitAction time="8"/>
+                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                </Success>
+                              </CountTargetsAction>
+                              <StatusEffectAction targettag="visitorbathguest2">
+                                <StatusEffect target="This">
+                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                </StatusEffect>
+                              </StatusEffectAction>
+                              <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                              <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                               <CountTargetsAction targettag="visitorseat2" minamount="1">
                                 <Success>
                                   <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2119,6 +3173,20 @@
                                   </CheckDataAction>
                                   <WaitAction time="3"/>
                                   <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                    <Success>
+                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                      <WaitAction time="8"/>
+                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                  <StatusEffectAction targettag="visitorbathguest2">
+                                    <StatusEffect target="This">
+                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                    </StatusEffect>
+                                  </StatusEffectAction>
+                                  <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                  <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                   <CountTargetsAction targettag="visitorseat2" minamount="1">
                                     <Success>
                                       <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2154,6 +3222,20 @@
                                       </CheckDataAction>
                                       <WaitAction time="3"/>
                                       <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                        <Success>
+                                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                          <WaitAction time="8"/>
+                                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                      <StatusEffectAction targettag="visitorbathguest2">
+                                        <StatusEffect target="This">
+                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                        </StatusEffect>
+                                      </StatusEffectAction>
+                                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                       <CountTargetsAction targettag="visitorseat2" minamount="1">
                                         <Success>
                                           <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2189,6 +3271,20 @@
                                           </CheckDataAction>
                                           <WaitAction time="3"/>
                                           <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                                            <Success>
+                                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                              <WaitAction time="8"/>
+                                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                          <StatusEffectAction targettag="visitorbathguest2">
+                                            <StatusEffect target="This">
+                                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                            </StatusEffect>
+                                          </StatusEffectAction>
+                                          <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                          <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                           <CountTargetsAction targettag="visitorseat2" minamount="1">
                                             <Success>
                                               <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2224,6 +3320,20 @@
                                               </CheckDataAction>
                                               <WaitAction time="3"/>
                                               <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                <Success>
+                                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                  <WaitAction time="8"/>
+                                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                              <StatusEffectAction targettag="visitorbathguest2">
+                                                <StatusEffect target="This">
+                                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                </StatusEffect>
+                                              </StatusEffectAction>
+                                              <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                              <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                               <CountTargetsAction targettag="visitorseat2" minamount="1">
                                                 <Success>
                                                   <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2259,6 +3369,20 @@
                                                   </CheckDataAction>
                                                   <WaitAction time="3"/>
                                                   <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                    <Success>
+                                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                      <WaitAction time="8"/>
+                                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                  <StatusEffectAction targettag="visitorbathguest2">
+                                                    <StatusEffect target="This">
+                                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                    </StatusEffect>
+                                                  </StatusEffectAction>
+                                                  <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                                  <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                                   <CountTargetsAction targettag="visitorseat2" minamount="1">
                                                     <Success>
                                                       <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2294,6 +3418,20 @@
                                                       </CheckDataAction>
                                                       <WaitAction time="3"/>
                                                       <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                        <Success>
+                                                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                          <WaitAction time="8"/>
+                                                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                      <StatusEffectAction targettag="visitorbathguest2">
+                                                        <StatusEffect target="This">
+                                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                        </StatusEffect>
+                                                      </StatusEffectAction>
+                                                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather2" continueifnotargetsfound="true"/>
+                                                      <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbather" continueifnotargetsfound="true"/>
                                                       <CountTargetsAction targettag="visitorseat2" minamount="1">
                                                         <Success>
                                                           <CountTargetsAction targettag="visitorbathguest2" minamount="1">
@@ -2364,6 +3502,20 @@
                       </CheckDataAction>
                       <WaitAction time="3"/>
                       <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                        <Success>
+                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                          <WaitAction time="8"/>
+                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                        </Success>
+                      </CountTargetsAction>
+                      <StatusEffectAction targettag="visitorbathguest3">
+                        <StatusEffect target="This">
+                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                        </StatusEffect>
+                      </StatusEffectAction>
+                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                       <CountTargetsAction targettag="visitorseat3" minamount="1">
                         <Success>
                           <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2399,6 +3551,20 @@
                           </CheckDataAction>
                           <WaitAction time="3"/>
                           <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                            <Success>
+                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                              <WaitAction time="8"/>
+                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                            </Success>
+                          </CountTargetsAction>
+                          <StatusEffectAction targettag="visitorbathguest3">
+                            <StatusEffect target="This">
+                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                            </StatusEffect>
+                          </StatusEffectAction>
+                          <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                          <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                           <CountTargetsAction targettag="visitorseat3" minamount="1">
                             <Success>
                               <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2434,6 +3600,20 @@
                               </CheckDataAction>
                               <WaitAction time="3"/>
                               <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                <Success>
+                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                  <WaitAction time="8"/>
+                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                </Success>
+                              </CountTargetsAction>
+                              <StatusEffectAction targettag="visitorbathguest3">
+                                <StatusEffect target="This">
+                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                </StatusEffect>
+                              </StatusEffectAction>
+                              <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                              <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                               <CountTargetsAction targettag="visitorseat3" minamount="1">
                                 <Success>
                                   <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2469,6 +3649,20 @@
                                   </CheckDataAction>
                                   <WaitAction time="3"/>
                                   <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                    <Success>
+                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                      <WaitAction time="8"/>
+                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                  <StatusEffectAction targettag="visitorbathguest3">
+                                    <StatusEffect target="This">
+                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                    </StatusEffect>
+                                  </StatusEffectAction>
+                                  <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                  <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                   <CountTargetsAction targettag="visitorseat3" minamount="1">
                                     <Success>
                                       <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2504,6 +3698,20 @@
                                       </CheckDataAction>
                                       <WaitAction time="3"/>
                                       <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                        <Success>
+                                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                          <WaitAction time="8"/>
+                                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                      <StatusEffectAction targettag="visitorbathguest3">
+                                        <StatusEffect target="This">
+                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                        </StatusEffect>
+                                      </StatusEffectAction>
+                                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                       <CountTargetsAction targettag="visitorseat3" minamount="1">
                                         <Success>
                                           <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2539,6 +3747,20 @@
                                           </CheckDataAction>
                                           <WaitAction time="3"/>
                                           <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitordressing" minamount="1">
+                                            <Success>
+                                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                              <WaitAction time="8"/>
+                                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                          <StatusEffectAction targettag="visitorbathguest3">
+                                            <StatusEffect target="This">
+                                              <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                            </StatusEffect>
+                                          </StatusEffectAction>
+                                          <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                          <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                           <CountTargetsAction targettag="visitorseat3" minamount="1">
                                             <Success>
                                               <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2574,6 +3796,20 @@
                                               </CheckDataAction>
                                               <WaitAction time="3"/>
                                               <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                <Success>
+                                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                  <WaitAction time="8"/>
+                                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                              <StatusEffectAction targettag="visitorbathguest3">
+                                                <StatusEffect target="This">
+                                                  <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                </StatusEffect>
+                                              </StatusEffectAction>
+                                              <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                              <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                               <CountTargetsAction targettag="visitorseat3" minamount="1">
                                                 <Success>
                                                   <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2609,6 +3845,20 @@
                                                   </CheckDataAction>
                                                   <WaitAction time="3"/>
                                                   <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                    <Success>
+                                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                      <WaitAction time="8"/>
+                                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                  <StatusEffectAction targettag="visitorbathguest3">
+                                                    <StatusEffect target="This">
+                                                      <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                    </StatusEffect>
+                                                  </StatusEffectAction>
+                                                  <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                                  <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                                   <CountTargetsAction targettag="visitorseat3" minamount="1">
                                                     <Success>
                                                       <CountTargetsAction targettag="visitorbathguest3" minamount="1">
@@ -2644,6 +3894,20 @@
                                                       </CheckDataAction>
                                                       <WaitAction time="3"/>
                                                       <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitordressing" minamount="1">
+                                                        <Success>
+                                                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="true" forcewalk="true" priority="66"/>
+                                                          <WaitAction time="8"/>
+                                                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitordressing" follow="false" forcewalk="true" priority="66"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                      <StatusEffectAction targettag="visitorbathguest3">
+                                                        <StatusEffect target="This">
+                                                          <SpawnItem identifier="visitorrobe" spawnposition="ThisInventory" equip="true"/>
+                                                        </StatusEffect>
+                                                      </StatusEffectAction>
+                                                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather3" continueifnotargetsfound="true"/>
+                                                      <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbather" continueifnotargetsfound="true"/>
                                                       <CountTargetsAction targettag="visitorseat3" minamount="1">
                                                         <Success>
                                                           <CountTargetsAction targettag="visitorbathguest3" minamount="1">

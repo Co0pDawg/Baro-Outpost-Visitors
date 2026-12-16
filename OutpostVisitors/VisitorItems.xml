@@ -30,4 +30,13 @@
       <ResourceCost item="aluminium" amount="2" />
     </CatalogItem>
   </Item>
+  <!-- bathhouse robe: worn by visitors between paying the attendant and changing back. A light-tinted copy of a vanilla outfit,
+       never sold, found or deconstructed, and hidden in the editor -->
+  <Item name="" identifier="visitorrobe" variantof="commonerclothes1" nameidentifier="visitorrobe" descriptionidentifier="visitorrobe" tags="smallitem,clothing" hideinmenus="true" spritecolor="215,235,255,255" inventoryiconcolor="215,235,255,255">
+    <ClearAll>
+      <PreferredContainer />
+      <Price />
+      <Deconstruct />
+    </ClearAll>
+  </Item>
 </Items>

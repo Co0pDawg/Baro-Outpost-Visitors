@@ -40,8 +40,16 @@ Requirements:
 5. **Bathhouse Attendant Spot** (device catalogue, Leisure, 500 mk and 2 aluminium, needs Leisure research, one per
    outpost). Place it where you want your attendant to stand; it is invisible once installed. Assign a resident as
    Bathhouse Attendant. Up to 3 visitors come to the spot in turn, then there is a break of about 55 seconds. Each
-   who reaches the spot's room pays you **40 mk** (up to 3 per round, or 6 with 8 or more visitors), then sits on a
-   chair in the sauna room.
+   who reaches the spot's room pays you **40 mk** (up to 3 per round, or 6 with 8 or more visitors) and then:
+   - stops in the changing room for a few seconds and puts on a light **Bathhouse Robe** (their own outfit goes in a
+     pocket);
+   - sits on a chair in the sauna room until the break is over;
+   - walks to the showers (about 40 seconds, walk included), then sits on a chair in the pool room (about 50
+     seconds);
+   - takes the robe off and puts their own outfit back on.
+
+   The guests of one turn shower and use the pool together, before the attendant calls the next ones. A step is
+   skipped when its room or chair is missing. The robe is never sold or found anywhere.
 6. **A sauna session for you.** Talk to the attendant: a session costs **75 mk**, clears drunkenness and lowers
    psychosis by 40.
 7. A staffed spot adds to the outpost's wealth like the DLC's other workstations, more with a higher hospitality
@@ -52,13 +60,19 @@ Requirements:
 - Checked in game (single player): visitors arrive and dance in the nightclub, the Bartender Spot's shop sells the
   normal nightclub goods, and a reload spawns guests mostly in the nightclub with one walking over from the
   bathhouse. These checks were made before the nightclub-only jukebox and the built-module checks were added.
-- **Untested:** bar payments, bathhouse payments and sauna seating, crew-module visitors, multiplayer, and removing
-  the mod. Please report what you see.
+- **Untested:** bar payments, bathhouse payments and sauna seating, the robe, showers and pool chairs, crew-module
+  visitors, multiplayer, and removing the mod. Please report what you see.
 
 ## Known limits
 
 - The mod overrides nothing. Load order should not matter (not checked in game).
-- Visitors who sit in the sauna use the chairs in the room named Sauna in your bathhouse, up to 3.
+- Visitors who sit in the sauna use the chairs in the room named Sauna in your bathhouse, up to 3. In the pool
+  room they use up to 3 of its chairs. The DLC's pool chairs stand near the pool floor, so seated guests may be
+  mostly under water (not checked in game).
+- The robe swap works for the 21 outfits the visitors arrive in. A guest wearing anything else (another mod's
+  clothes, say) has the robe taken off at the end and is left without outer clothes. A guest still in the robe
+  when the round ends keeps it; if visitors carry over to the next round (untested), their next bathhouse visit
+  swaps it back.
 - Removing the mod (untested): the placed Bartender Spot and Bathhouse Attendant Spot disappear when the save
   loads, and the residents who were assigned to them need reassigning.
 
@@ -68,8 +82,8 @@ Requirements:
 |---|---|
 | `filelist.xml` | Package "Outpost Visitors" 0.2.0 for game 1.15.38.1 |
 | `VisitorNpcs.xml` | The four visitor types and their outfits |
-| `VisitorEvents.xml` | Arrivals, dancing, the bar and bathhouse visits, and the sauna conversation |
-| `VisitorItems.xml` | Bartender Spot and Bathhouse Attendant Spot |
+| `VisitorEvents.xml` | Arrivals, dancing, the bar and bathhouse visits (robe, sauna, showers, pool), and the sauna conversation |
+| `VisitorItems.xml` | Bartender Spot, Bathhouse Attendant Spot and the Bathhouse Robe |
 | `VisitorAfflictions.xml` | An invisible marker so the mod's dance steps reach only visitors |
 | `VisitorTexts.xml` | English names and dialogue |
 | `stations.png` | Catalogue icons and placement outlines for the two spots |
