@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Afflictions>
+  <!-- invisible marker so the dancing only ever affects visitors, never residents or crew -->
+  <Affliction identifier="outpostvisitormark" type="buff" isbuff="true" limbspecific="false" maxstrength="1" activationthreshold="1000" showiconthreshold="1000" showicontoothersthreshold="1000" showinhealthscannerthreshold="1000" treatmentthreshold="1000" affectmachines="false">
+    <icon texture="Content/UI/MainIconsAtlas.png" sheetindex="0,0" sheetelementsize="128,128" origin="0,0" />
+  </Affliction>
+</Afflictions>

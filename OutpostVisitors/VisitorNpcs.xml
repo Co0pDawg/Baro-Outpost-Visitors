@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<npcsets>
+  <npcset identifier="outpostvisitors">
+    <!-- OwnedOutpostMiscModule is the flag on the player-built nightclub and bathhouse modules -->
+    <npc identifier="outpostvisitor" tags="outpostvisitor" job="assistant" commonness="0" moduleflags="none" behavior="Passive" healthmultiplier="0.75" preferredoutpostmoduletypes="ownedoutpostmiscmodule">
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes1" equip="true" /><Item identifier="baseballcap" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes3" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes4" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="commonerclothes5" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="assistantclothes" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+    </npc>
+    <npc identifier="outpostvisitorworker" tags="outpostvisitor" job="assistant" commonness="0" moduleflags="none" behavior="Passive" healthmultiplier="0.75" preferredoutpostmoduletypes="ownedoutpostmiscmodule">
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="minerclothes" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="crewchiefclothes" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="quartermasterclothes" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="bluejumpsuit1" equip="true" /><Item identifier="baseballcap" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="bluejumpsuit2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="orangejumpsuit1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="researcherclothes" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+    </npc>
+    <npc identifier="outpostvisitorcrew" tags="outpostvisitor" job="assistant" commonness="0" moduleflags="none" behavior="Passive" healthmultiplier="0.75" preferredoutpostmoduletypes="ownedoutpostmiscmodule">
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="captainsuniform1" equip="true" /><Item identifier="captainscap1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="captainsuniform2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="orangejumpsuit2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="2"><Item identifier="idcard" equip="true" /><Item identifier="bluejumpsuit1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="doctorsuniform1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="doctorsuniform2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+    </npc>
+    <npc identifier="outpostvisitorvip" tags="outpostvisitor" job="assistant" commonness="0" moduleflags="none" behavior="Passive" healthmultiplier="0.75" preferredoutpostmoduletypes="ownedoutpostmiscmodule">
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="vipclothes1" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="vipclothes2" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+      <ItemSet commonness="1"><Item identifier="idcard" equip="true" /><Item identifier="vipclothes3" equip="true" /><Item identifier="divingmask"><Item identifier="oxygentank" /></Item></ItemSet>
+    </npc>
+  </npcset>
+</npcsets>
