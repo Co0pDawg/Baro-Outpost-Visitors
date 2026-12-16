@@ -30,8 +30,8 @@ Requirements:
    powered, about 70% of the visitors walk to the disco ball and speakers and dance three sets, then wander for a
    while, and it starts again. Only visitors dance, never residents or your crew.
 4. **Bartender Spot** (device catalogue, Leisure, 500 mk and 2 plastic, needs Leisure research, one per outpost).
-   Place it over the nightclub's bar; it is invisible once installed. Assign a resident as Bartender. Visitors come
-   to the bar one at a time. Each visitor who reaches the
+   Place it over the nightclub's bar; it is invisible once installed. Assign a resident as Bartender. The bartender
+   runs a shop with the same goods as a normal outpost's bar, and visitors come to the bar one at a time. Each visitor who reaches the
    bar pays you **15 mk**, up to 6 sales per round, or 12 when 8 or more visitors are in the outpost.
 5. **Bathhouse Attendant Spot** (device catalogue, Leisure, 500 mk and 2 aluminium, needs Leisure research, one per
    outpost). Place it over the bathhouse's serving counter; it is invisible once installed. Assign a resident as
