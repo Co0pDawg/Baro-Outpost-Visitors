@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# The mod files are kept byte for byte as played in game (CRLF).
+OutpostVisitors/** -text

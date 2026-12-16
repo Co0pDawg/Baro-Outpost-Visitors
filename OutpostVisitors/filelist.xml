@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Outpost Visitors" corepackage="false" modversion="0.2.0" gameversion="1.15.38.1">
+  <Item file="%ModDir%/VisitorItems.xml" />
+  <Afflictions file="%ModDir%/VisitorAfflictions.xml" />
+  <NPCSets file="%ModDir%/VisitorNpcs.xml" />
+  <RandomEvents file="%ModDir%/VisitorEvents.xml" />
+  <Text file="%ModDir%/VisitorTexts.xml" />
+</contentpackage>

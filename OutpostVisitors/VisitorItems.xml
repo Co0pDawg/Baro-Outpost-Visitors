@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <Item name="" identifier="visitorbarstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="%ModDir%/stations.png" sourcerect="0,300,512,176" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <!-- the installed station is invisible: the room's own bar or counter is used instead. These two are only the catalog picture and the placement outline -->
+    <InventoryIcon texture="%ModDir%/stations.png" sourcerect="0,0,128,112" premultiplyalpha="false" origin="0.5,0.5" />
+    <ContainedSprite UseWhenAttached="true" texture="%ModDir%/stations.png" sourcerect="0,120,512,176" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <WorkstationComponent OverridingJobIdentifier="dweller_storekeeper" JobTitle="dwellerjob.visitorbartender" IndicatorColor="255,60,190,255" MaxAssignedNPCs="1" DeskJobWanderDistance="150" SkillIdentifier="hospitality" SkillIncreasePerWorldStep="100.0" CampaignInteractionType="Store" StoreIdentifier="merchantvisitorbar;merchantnightclub">
+      <ResourceGenerator>
+        <ProducedResource identifier="wealth" AmountAtMinSkill="0.5" AmountAtMaxSkill="1.0" ScaleByResource="productionquantity" AmountCap="10" />
+      </ResourceGenerator>
+    </WorkstationComponent>
+    <CatalogItem catalog="devicecatalog" category="leisure" cost="500" attachestofloor="false" maxperoutpost="1">
+      <RequiredResearch identifier="leisure" />
+      <ResourceCost item="plastic" amount="2" />
+    </CatalogItem>
+  </Item>
+  <Item name="" identifier="visitorbathstation" category="Misc" Tags="workstation" scale="0.5" isshootable="true" spritecolor="255,255,255,255" GrabWhenSelected="true">
+    <Sprite texture="%ModDir%/stations.png" sourcerect="0,300,512,176" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <!-- the installed station is invisible: the room's own bar or counter is used instead. These two are only the catalog picture and the placement outline -->
+    <InventoryIcon texture="%ModDir%/stations.png" sourcerect="512,0,416,336" premultiplyalpha="false" origin="0.5,0.5" />
+    <ContainedSprite UseWhenAttached="true" texture="%ModDir%/stations.png" sourcerect="512,336,512,176" depth="0.75" premultiplyalpha="false" origin="0.5,0.5" />
+    <WorkstationComponent OverridingJobIdentifier="dweller_storekeeper" JobTitle="dwellerjob.visitorbathattendant" IndicatorColor="90,230,220,255" MaxAssignedNPCs="1" DeskJobWanderDistance="150" SkillIdentifier="hospitality" SkillIncreasePerWorldStep="100.0" ConversationEventIdentifier="visitorbathconversation" ConversationSpeakerTag="visitorbathattendant">
+      <ResourceGenerator>
+        <ProducedResource identifier="wealth" AmountAtMinSkill="0.5" AmountAtMaxSkill="1.0" ScaleByResource="productionquantity" AmountCap="10" />
+      </ResourceGenerator>
+    </WorkstationComponent>
+    <CatalogItem catalog="devicecatalog" category="leisure" cost="500" attachestofloor="false" maxperoutpost="1">
+      <RequiredResearch identifier="leisure" />
+      <ResourceCost item="aluminium" amount="2" />
+    </CatalogItem>
+  </Item>
+</Items>

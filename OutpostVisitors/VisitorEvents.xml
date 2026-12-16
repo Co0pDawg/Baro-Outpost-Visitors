@@ -1,0 +1,2655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Randomevents>
+  <EventPrefabs>
+    <ScriptedEvent identifier="outpostvisitors_test">
+      <WaitAction time="3"/>
+      <RNGAction chance="0.1">
+        <Success>
+          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+        </Success>
+        <Failure>
+          <RNGAction chance="0.25">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.4">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Failure>
+      </RNGAction>
+      <RNGAction chance="0.1">
+        <Success>
+          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+        </Success>
+        <Failure>
+          <RNGAction chance="0.25">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.4">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Failure>
+      </RNGAction>
+      <RNGAction chance="0.1">
+        <Success>
+          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+        </Success>
+        <Failure>
+          <RNGAction chance="0.25">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.4">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Failure>
+      </RNGAction>
+      <RNGAction chance="0.6">
+        <Success>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Success>
+      </RNGAction>
+      <RNGAction chance="0.4">
+        <Success>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Success>
+      </RNGAction>
+      <RNGAction chance="0.2">
+        <Success>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+        </Success>
+      </RNGAction>
+      <ClearTagAction tag="visitorbarstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbarstation" chooserandom="true" tag="visitorbarstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbarstationstaff" minamount="1">
+        <Success>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.5">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </RNGAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorbathstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
+        <Success>
+          <RNGAction chance="0.1">
+            <Success>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+            </Success>
+            <Failure>
+              <RNGAction chance="0.25">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Failure>
+          </RNGAction>
+          <RNGAction chance="0.5">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </RNGAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="1"/>
+      <AfflictionAction affliction="outpostvisitormark" strength="1" targettag="outpostvisitor"/>
+      <TagAction criteria="itemidentifier:op_clownjukebox" tag="visitorjukebox" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="itemidentifier:searchlight" tag="visitorclublights" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="itemidentifier:mediumspeaker" tag="visitordancefloor" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="itemidentifier:discoball;itemidentifier:bigspeaker;itemidentifier:mediumspeaker" tag="visitordancespot" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <StatusEffectAction targettag="visitorjukebox">
+        <StatusEffect target="This" targetitemcomponent="Powered" IsActive="true" setvalue="true"/>
+      </StatusEffectAction>
+      <StatusEffectAction targettag="visitorclublights">
+        <StatusEffect target="This" targetitemcomponent="LightComponent" IsOn="true" setvalue="true"/>
+      </StatusEffectAction>
+      <!-- a random part of the crowd dances three sets while a jukebox plays, then wanders off for a while -->
+      <Label name="dance"/>
+      <ClearTagAction tag="visitordancer"/>
+      <TagAction criteria="eventtag:outpostvisitor" tag="visitordancer" choosepercentage="70" continueifnotargetsfound="true"/>
+      <CheckConditionalAction targettag="visitorjukebox" logicaloperator="And">
+        <Conditional IsActive="true" targetitemcomponent="Powered"/>
+        <Conditional PowerConsumption="gt 0" targetitemcomponent="Powered"/>
+        <Success>
+          <CountTargetsAction targettag="visitordancespot" minamount="1">
+            <Success>
+              <CountTargetsAction targettag="visitordancer" minamount="1">
+                <Success>
+                  <NPCFollowAction npctag="visitordancer" targettag="visitordancespot" follow="true" forcewalk="true" priority="60" randomizetarget="true"/>
+                  <WaitAction time="15"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CheckConditionalAction>
+      <CheckConditionalAction targettag="visitorjukebox" logicaloperator="And">
+        <Conditional IsActive="true" targetitemcomponent="Powered"/>
+        <Conditional PowerConsumption="gt 0" targetitemcomponent="Powered"/>
+        <Success>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+        </Success>
+      </CheckConditionalAction>
+      <WaitAction time="4"/>
+      <CheckConditionalAction targettag="visitorjukebox" logicaloperator="And">
+        <Conditional IsActive="true" targetitemcomponent="Powered"/>
+        <Conditional PowerConsumption="gt 0" targetitemcomponent="Powered"/>
+        <Success>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+        </Success>
+      </CheckConditionalAction>
+      <WaitAction time="4"/>
+      <CheckConditionalAction targettag="visitorjukebox" logicaloperator="And">
+        <Conditional IsActive="true" targetitemcomponent="Powered"/>
+        <Conditional PowerConsumption="gt 0" targetitemcomponent="Powered"/>
+        <Success>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+          <StatusEffectAction targettag="visitordancefloor">
+            <StatusEffect target="NearbyCharacters" range="560" onlysharedhull="true" disabledeltatime="true">
+              <Conditional outpostvisitormark="gt 0"/>
+              <Affliction identifier="stun" amount="0.22"/>
+            </StatusEffect>
+          </StatusEffectAction>
+          <WaitAction time="0.5"/>
+        </Success>
+      </CheckConditionalAction>
+      <WaitAction time="4"/>
+      <CountTargetsAction targettag="visitordancespot" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitordancer" minamount="1">
+            <Success>
+              <NPCFollowAction npctag="visitordancer" targettag="visitordancespot" follow="false" forcewalk="true" priority="60" randomizetarget="true"/>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="25"/>
+      <GoTo name="dance"/>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="outpostvisitors_bar">
+      <WaitAction time="20"/>
+      <Label name="nextcustomer"/>
+      <ClearTagAction tag="outpostvisitor"/>
+      <TagAction criteria="humanprefabtag:outpostvisitor" tag="outpostvisitor" continueifnotargetsfound="true"/>
+      <ClearTagAction tag="visitorbarcustomer"/>
+      <ClearTagAction tag="visitorbarstation"/>
+      <ClearTagAction tag="visitorbarstationhull"/>
+      <TagAction criteria="itemidentifier:visitorbarstation" tag="visitorbarstation" submarinetype="Outpost" continueifnotargetsfound="true"/>
+      <CheckConditionalAction targettag="visitorbarstation" applytagtohull="visitorbarstationhull">
+        <Conditional Condition="gt 0"/>
+      </CheckConditionalAction>
+      <ClearTagAction tag="visitorbarstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbarstation" chooserandom="true" tag="visitorbarstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbarstationstaff" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbarstation" minamount="1">
+            <Success>
+              <TagAction criteria="humanprefabtag:outpostvisitor" tag="visitorbarcustomer" chooserandom="true" continueifnotargetsfound="true"/>
+              <CountTargetsAction targettag="visitorbarcustomer" minamount="1">
+                <Success>
+                  <NPCFollowAction npctag="visitorbarcustomer" targettag="visitorbarstation" follow="true" forcewalk="true" priority="65"/>
+                  <WaitAction time="7"/>
+                  <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                    <Success>
+                      <WaitAction time="6"/>
+                      <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                        <Success>
+                          <MoneyAction amount="15"/>
+                          <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                        </Success>
+                        <Failure>
+                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                            <Success>
+                              <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                <Success>
+                                  <MoneyAction amount="15"/>
+                                  <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                </Success>
+                              </CheckDataAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CheckDataAction>
+                      <WaitAction time="8"/>
+                    </Success>
+                    <Failure>
+                      <WaitAction time="7"/>
+                      <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                        <Success>
+                          <WaitAction time="6"/>
+                          <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                            <Success>
+                              <MoneyAction amount="15"/>
+                              <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                            </Success>
+                            <Failure>
+                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                <Success>
+                                  <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                    <Success>
+                                      <MoneyAction amount="15"/>
+                                      <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                    </Success>
+                                  </CheckDataAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CheckDataAction>
+                          <WaitAction time="8"/>
+                        </Success>
+                        <Failure>
+                          <WaitAction time="7"/>
+                          <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                            <Success>
+                              <WaitAction time="6"/>
+                              <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                                <Success>
+                                  <MoneyAction amount="15"/>
+                                  <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                </Success>
+                                <Failure>
+                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                    <Success>
+                                      <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                        <Success>
+                                          <MoneyAction amount="15"/>
+                                          <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                        </Success>
+                                      </CheckDataAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CheckDataAction>
+                              <WaitAction time="8"/>
+                            </Success>
+                            <Failure>
+                              <WaitAction time="7"/>
+                              <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                                <Success>
+                                  <WaitAction time="6"/>
+                                  <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                                    <Success>
+                                      <MoneyAction amount="15"/>
+                                      <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                    </Success>
+                                    <Failure>
+                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                        <Success>
+                                          <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                            <Success>
+                                              <MoneyAction amount="15"/>
+                                              <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                            </Success>
+                                          </CheckDataAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CheckDataAction>
+                                  <WaitAction time="8"/>
+                                </Success>
+                                <Failure>
+                                  <WaitAction time="7"/>
+                                  <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                                    <Success>
+                                      <WaitAction time="6"/>
+                                      <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                                        <Success>
+                                          <MoneyAction amount="15"/>
+                                          <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                        </Success>
+                                        <Failure>
+                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                            <Success>
+                                              <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                                <Success>
+                                                  <MoneyAction amount="15"/>
+                                                  <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                                </Success>
+                                              </CheckDataAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CheckDataAction>
+                                      <WaitAction time="8"/>
+                                    </Success>
+                                    <Failure>
+                                      <WaitAction time="7"/>
+                                      <CountTargetsAction targettag="visitorbarcustomer" minamount="1" hulltag="visitorbarstationhull">
+                                        <Success>
+                                          <WaitAction time="6"/>
+                                          <CheckDataAction identifier="visitorbarsales" condition="lt 6">
+                                            <Success>
+                                              <MoneyAction amount="15"/>
+                                              <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                            </Success>
+                                            <Failure>
+                                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                <Success>
+                                                  <CheckDataAction identifier="visitorbarsales" condition="lt 12">
+                                                    <Success>
+                                                      <MoneyAction amount="15"/>
+                                                      <SetDataAction identifier="visitorbarsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                  </CheckDataAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CheckDataAction>
+                                          <WaitAction time="8"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Failure>
+                  </CountTargetsAction>
+                  <NPCFollowAction npctag="visitorbarcustomer" targettag="visitorbarstation" follow="false" forcewalk="true" priority="65"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="12"/>
+      <GoTo name="nextcustomer"/>
+      <OnRoundEndAction>
+        <SetDataAction identifier="visitorbarsales" value="0"/>
+      </OnRoundEndAction>
+    </ScriptedEvent>
+    <ScriptedEvent identifier="outpostvisitors_bathhouse">
+      <WaitAction time="5"/>
+      <TagAction criteria="hullname:sauna" tag="visitorsauna" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorchair"/>
+      <TagAction criteria="itemidentifier:op_cafeteriachair" tag="visitorchair" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" chooserandom="true" chooserandomexcludingtag="visitorchairseen" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorchair" minamount="1">
+        <Success>
+          <TagAction criteria="eventtag:visitorchair" tag="visitorchairseen" continueifnotargetsfound="true"/>
+          <CountTargetsAction targettag="visitorchair" minamount="1" hulltag="visitorsauna">
+            <Success>
+              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                <Success>
+                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                    <Success>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success/>
+                        <Failure>
+                          <TagAction criteria="eventtag:visitorchair" tag="visitorseat3" continueifnotargetsfound="true"/>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <TagAction criteria="eventtag:visitorchair" tag="visitorseat2" continueifnotargetsfound="true"/>
+                    </Failure>
+                  </CountTargetsAction>
+                </Success>
+                <Failure>
+                  <TagAction criteria="eventtag:visitorchair" tag="visitorseat1" continueifnotargetsfound="true"/>
+                </Failure>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="20"/>
+      <Label name="nextround"/>
+      <ClearTagAction tag="outpostvisitor"/>
+      <TagAction criteria="humanprefabtag:outpostvisitor" tag="outpostvisitor" continueifnotargetsfound="true"/>
+      <ClearTagAction tag="visitorbathstation"/>
+      <ClearTagAction tag="visitorbathstationhull"/>
+      <TagAction criteria="itemidentifier:visitorbathstation" tag="visitorbathstation" submarinetype="Outpost" continueifnotargetsfound="true"/>
+      <CheckConditionalAction targettag="visitorbathstation" applytagtohull="visitorbathstationhull">
+        <Conditional Condition="gt 0"/>
+      </CheckConditionalAction>
+      <ClearTagAction tag="visitorbathguest"/>
+      <CountTargetsAction targettag="visitorseat1" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+            <Success>
+              <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="false" priority="67"/>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorbathguest1"/>
+      <CountTargetsAction targettag="visitorseat2" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+            <Success>
+              <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="false" priority="67"/>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorbathguest2"/>
+      <CountTargetsAction targettag="visitorseat3" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+            <Success>
+              <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="false" priority="67"/>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <ClearTagAction tag="visitorbathguest3"/>
+      <ClearTagAction tag="visitorbathstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathstation" minamount="1">
+            <Success>
+              <TagAction criteria="humanprefabtag:outpostvisitor" tag="visitorbathguest1" chooserandom="true" chooserandomexcludingtag="visitorbathguest" continueifnotargetsfound="true"/>
+              <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                <Success>
+                  <TagAction criteria="eventtag:visitorbathguest1" tag="visitorbathguest" continueifnotargetsfound="true"/>
+                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="true" forcewalk="true" priority="66"/>
+                  <WaitAction time="7"/>
+                  <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                    <Success>
+                      <WaitAction time="6"/>
+                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                        <Success>
+                          <MoneyAction amount="40"/>
+                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                        </Success>
+                        <Failure>
+                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                            <Success>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                              </CheckDataAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CheckDataAction>
+                      <WaitAction time="3"/>
+                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitorseat1" minamount="1">
+                        <Success>
+                          <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                            <Success>
+                              <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <WaitAction time="7"/>
+                      <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                        <Success>
+                          <WaitAction time="6"/>
+                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                            <Success>
+                              <MoneyAction amount="40"/>
+                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                            </Success>
+                            <Failure>
+                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                <Success>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                  </CheckDataAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CheckDataAction>
+                          <WaitAction time="3"/>
+                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitorseat1" minamount="1">
+                            <Success>
+                              <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                <Success>
+                                  <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                        <Failure>
+                          <WaitAction time="7"/>
+                          <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                            <Success>
+                              <WaitAction time="6"/>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                                <Failure>
+                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                    <Success>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                      </CheckDataAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CheckDataAction>
+                              <WaitAction time="3"/>
+                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                <Success>
+                                  <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                    <Success>
+                                      <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                            <Failure>
+                              <WaitAction time="7"/>
+                              <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                <Success>
+                                  <WaitAction time="6"/>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                    <Failure>
+                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                        <Success>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                          </CheckDataAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CheckDataAction>
+                                  <WaitAction time="3"/>
+                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                    <Success>
+                                      <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                        <Success>
+                                          <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                                <Failure>
+                                  <WaitAction time="7"/>
+                                  <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                    <Success>
+                                      <WaitAction time="6"/>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                        <Failure>
+                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                            <Success>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                              </CheckDataAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CheckDataAction>
+                                      <WaitAction time="3"/>
+                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                        <Success>
+                                          <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                            <Success>
+                                              <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                    <Failure>
+                                      <WaitAction time="7"/>
+                                      <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                        <Success>
+                                          <WaitAction time="6"/>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                            <Failure>
+                                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                <Success>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                  </CheckDataAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CheckDataAction>
+                                          <WaitAction time="3"/>
+                                          <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                            <Success>
+                                              <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                                <Success>
+                                                  <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                        <Failure>
+                                          <WaitAction time="7"/>
+                                          <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                            <Success>
+                                              <WaitAction time="6"/>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                                <Failure>
+                                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                    <Success>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                      </CheckDataAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CheckDataAction>
+                                              <WaitAction time="3"/>
+                                              <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                                <Success>
+                                                  <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                                    <Success>
+                                                      <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                            <Failure>
+                                              <WaitAction time="7"/>
+                                              <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                                <Success>
+                                                  <WaitAction time="6"/>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                    <Failure>
+                                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                        <Success>
+                                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                            <Success>
+                                                              <MoneyAction amount="40"/>
+                                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                            </Success>
+                                                          </CheckDataAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Failure>
+                                                  </CheckDataAction>
+                                                  <WaitAction time="3"/>
+                                                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                                    <Success>
+                                                      <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                                        <Success>
+                                                          <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                                <Failure>
+                                                  <WaitAction time="7"/>
+                                                  <CountTargetsAction targettag="visitorbathguest1" minamount="1" hulltag="visitorbathstationhull">
+                                                    <Success>
+                                                      <WaitAction time="6"/>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                        <Failure>
+                                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                            <Success>
+                                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                                <Success>
+                                                                  <MoneyAction amount="40"/>
+                                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                                </Success>
+                                                              </CheckDataAction>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Failure>
+                                                      </CheckDataAction>
+                                                      <WaitAction time="3"/>
+                                                      <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitorseat1" minamount="1">
+                                                        <Success>
+                                                          <CountTargetsAction targettag="visitorbathguest1" minamount="1">
+                                                            <Success>
+                                                              <NPCOperateItemAction npctag="visitorbathguest1" targettag="visitorseat1" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Failure>
+                  </CountTargetsAction>
+                  <NPCFollowAction npctag="visitorbathguest1" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="10"/>
+      <ClearTagAction tag="visitorbathstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathstation" minamount="1">
+            <Success>
+              <TagAction criteria="humanprefabtag:outpostvisitor" tag="visitorbathguest2" chooserandom="true" chooserandomexcludingtag="visitorbathguest" continueifnotargetsfound="true"/>
+              <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                <Success>
+                  <TagAction criteria="eventtag:visitorbathguest2" tag="visitorbathguest" continueifnotargetsfound="true"/>
+                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="true" forcewalk="true" priority="66"/>
+                  <WaitAction time="7"/>
+                  <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                    <Success>
+                      <WaitAction time="6"/>
+                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                        <Success>
+                          <MoneyAction amount="40"/>
+                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                        </Success>
+                        <Failure>
+                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                            <Success>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                              </CheckDataAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CheckDataAction>
+                      <WaitAction time="3"/>
+                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitorseat2" minamount="1">
+                        <Success>
+                          <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                            <Success>
+                              <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <WaitAction time="7"/>
+                      <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                        <Success>
+                          <WaitAction time="6"/>
+                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                            <Success>
+                              <MoneyAction amount="40"/>
+                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                            </Success>
+                            <Failure>
+                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                <Success>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                  </CheckDataAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CheckDataAction>
+                          <WaitAction time="3"/>
+                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitorseat2" minamount="1">
+                            <Success>
+                              <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                <Success>
+                                  <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                        <Failure>
+                          <WaitAction time="7"/>
+                          <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                            <Success>
+                              <WaitAction time="6"/>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                                <Failure>
+                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                    <Success>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                      </CheckDataAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CheckDataAction>
+                              <WaitAction time="3"/>
+                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                <Success>
+                                  <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                    <Success>
+                                      <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                            <Failure>
+                              <WaitAction time="7"/>
+                              <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                <Success>
+                                  <WaitAction time="6"/>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                    <Failure>
+                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                        <Success>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                          </CheckDataAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CheckDataAction>
+                                  <WaitAction time="3"/>
+                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                    <Success>
+                                      <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                        <Success>
+                                          <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                                <Failure>
+                                  <WaitAction time="7"/>
+                                  <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                    <Success>
+                                      <WaitAction time="6"/>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                        <Failure>
+                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                            <Success>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                              </CheckDataAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CheckDataAction>
+                                      <WaitAction time="3"/>
+                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                        <Success>
+                                          <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                            <Success>
+                                              <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                    <Failure>
+                                      <WaitAction time="7"/>
+                                      <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                        <Success>
+                                          <WaitAction time="6"/>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                            <Failure>
+                                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                <Success>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                  </CheckDataAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CheckDataAction>
+                                          <WaitAction time="3"/>
+                                          <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                            <Success>
+                                              <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                                <Success>
+                                                  <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                        <Failure>
+                                          <WaitAction time="7"/>
+                                          <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                            <Success>
+                                              <WaitAction time="6"/>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                                <Failure>
+                                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                    <Success>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                      </CheckDataAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CheckDataAction>
+                                              <WaitAction time="3"/>
+                                              <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                                <Success>
+                                                  <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                                    <Success>
+                                                      <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                            <Failure>
+                                              <WaitAction time="7"/>
+                                              <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                                <Success>
+                                                  <WaitAction time="6"/>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                    <Failure>
+                                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                        <Success>
+                                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                            <Success>
+                                                              <MoneyAction amount="40"/>
+                                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                            </Success>
+                                                          </CheckDataAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Failure>
+                                                  </CheckDataAction>
+                                                  <WaitAction time="3"/>
+                                                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                                    <Success>
+                                                      <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                                        <Success>
+                                                          <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                                <Failure>
+                                                  <WaitAction time="7"/>
+                                                  <CountTargetsAction targettag="visitorbathguest2" minamount="1" hulltag="visitorbathstationhull">
+                                                    <Success>
+                                                      <WaitAction time="6"/>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                        <Failure>
+                                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                            <Success>
+                                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                                <Success>
+                                                                  <MoneyAction amount="40"/>
+                                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                                </Success>
+                                                              </CheckDataAction>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Failure>
+                                                      </CheckDataAction>
+                                                      <WaitAction time="3"/>
+                                                      <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitorseat2" minamount="1">
+                                                        <Success>
+                                                          <CountTargetsAction targettag="visitorbathguest2" minamount="1">
+                                                            <Success>
+                                                              <NPCOperateItemAction npctag="visitorbathguest2" targettag="visitorseat2" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Failure>
+                  </CountTargetsAction>
+                  <NPCFollowAction npctag="visitorbathguest2" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="10"/>
+      <ClearTagAction tag="visitorbathstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitorbathstation" minamount="1">
+            <Success>
+              <TagAction criteria="humanprefabtag:outpostvisitor" tag="visitorbathguest3" chooserandom="true" chooserandomexcludingtag="visitorbathguest" continueifnotargetsfound="true"/>
+              <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                <Success>
+                  <TagAction criteria="eventtag:visitorbathguest3" tag="visitorbathguest" continueifnotargetsfound="true"/>
+                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="true" forcewalk="true" priority="66"/>
+                  <WaitAction time="7"/>
+                  <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                    <Success>
+                      <WaitAction time="6"/>
+                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                        <Success>
+                          <MoneyAction amount="40"/>
+                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                        </Success>
+                        <Failure>
+                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                            <Success>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                              </CheckDataAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CheckDataAction>
+                      <WaitAction time="3"/>
+                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                        <Success>
+                          <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                            <Success>
+                              <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                      </CountTargetsAction>
+                    </Success>
+                    <Failure>
+                      <WaitAction time="7"/>
+                      <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                        <Success>
+                          <WaitAction time="6"/>
+                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                            <Success>
+                              <MoneyAction amount="40"/>
+                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                            </Success>
+                            <Failure>
+                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                <Success>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                  </CheckDataAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CheckDataAction>
+                          <WaitAction time="3"/>
+                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                          <CountTargetsAction targettag="visitorseat3" minamount="1">
+                            <Success>
+                              <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                <Success>
+                                  <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                          </CountTargetsAction>
+                        </Success>
+                        <Failure>
+                          <WaitAction time="7"/>
+                          <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                            <Success>
+                              <WaitAction time="6"/>
+                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                <Success>
+                                  <MoneyAction amount="40"/>
+                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                </Success>
+                                <Failure>
+                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                    <Success>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                      </CheckDataAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CheckDataAction>
+                              <WaitAction time="3"/>
+                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                              <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                <Success>
+                                  <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                    <Success>
+                                      <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                              </CountTargetsAction>
+                            </Success>
+                            <Failure>
+                              <WaitAction time="7"/>
+                              <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                <Success>
+                                  <WaitAction time="6"/>
+                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                    <Success>
+                                      <MoneyAction amount="40"/>
+                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                    </Success>
+                                    <Failure>
+                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                        <Success>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                          </CheckDataAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CheckDataAction>
+                                  <WaitAction time="3"/>
+                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                  <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                    <Success>
+                                      <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                        <Success>
+                                          <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                  </CountTargetsAction>
+                                </Success>
+                                <Failure>
+                                  <WaitAction time="7"/>
+                                  <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                    <Success>
+                                      <WaitAction time="6"/>
+                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                        <Success>
+                                          <MoneyAction amount="40"/>
+                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                        </Success>
+                                        <Failure>
+                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                            <Success>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                              </CheckDataAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CheckDataAction>
+                                      <WaitAction time="3"/>
+                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                        <Success>
+                                          <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                            <Success>
+                                              <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                      </CountTargetsAction>
+                                    </Success>
+                                    <Failure>
+                                      <WaitAction time="7"/>
+                                      <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                        <Success>
+                                          <WaitAction time="6"/>
+                                          <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                            <Success>
+                                              <MoneyAction amount="40"/>
+                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                            </Success>
+                                            <Failure>
+                                              <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                <Success>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                  </CheckDataAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CheckDataAction>
+                                          <WaitAction time="3"/>
+                                          <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                          <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                            <Success>
+                                              <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                                <Success>
+                                                  <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                          </CountTargetsAction>
+                                        </Success>
+                                        <Failure>
+                                          <WaitAction time="7"/>
+                                          <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                            <Success>
+                                              <WaitAction time="6"/>
+                                              <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                <Success>
+                                                  <MoneyAction amount="40"/>
+                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                </Success>
+                                                <Failure>
+                                                  <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                    <Success>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                      </CheckDataAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CheckDataAction>
+                                              <WaitAction time="3"/>
+                                              <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                              <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                                <Success>
+                                                  <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                                    <Success>
+                                                      <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                              </CountTargetsAction>
+                                            </Success>
+                                            <Failure>
+                                              <WaitAction time="7"/>
+                                              <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                                <Success>
+                                                  <WaitAction time="6"/>
+                                                  <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                    <Success>
+                                                      <MoneyAction amount="40"/>
+                                                      <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                    </Success>
+                                                    <Failure>
+                                                      <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                        <Success>
+                                                          <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                            <Success>
+                                                              <MoneyAction amount="40"/>
+                                                              <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                            </Success>
+                                                          </CheckDataAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Failure>
+                                                  </CheckDataAction>
+                                                  <WaitAction time="3"/>
+                                                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                  <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                                    <Success>
+                                                      <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                                        <Success>
+                                                          <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Success>
+                                                <Failure>
+                                                  <WaitAction time="7"/>
+                                                  <CountTargetsAction targettag="visitorbathguest3" minamount="1" hulltag="visitorbathstationhull">
+                                                    <Success>
+                                                      <WaitAction time="6"/>
+                                                      <CheckDataAction identifier="visitorbathsales" condition="lt 3">
+                                                        <Success>
+                                                          <MoneyAction amount="40"/>
+                                                          <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                        </Success>
+                                                        <Failure>
+                                                          <CountTargetsAction targettag="outpostvisitor" minamount="8">
+                                                            <Success>
+                                                              <CheckDataAction identifier="visitorbathsales" condition="lt 6">
+                                                                <Success>
+                                                                  <MoneyAction amount="40"/>
+                                                                  <SetDataAction identifier="visitorbathsales" operation="Add" value="1"/>
+                                                                </Success>
+                                                              </CheckDataAction>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Failure>
+                                                      </CheckDataAction>
+                                                      <WaitAction time="3"/>
+                                                      <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                                                      <CountTargetsAction targettag="visitorseat3" minamount="1">
+                                                        <Success>
+                                                          <CountTargetsAction targettag="visitorbathguest3" minamount="1">
+                                                            <Success>
+                                                              <NPCOperateItemAction npctag="visitorbathguest3" targettag="visitorseat3" itemcomponentname="Controller" operate="true" priority="67"/>
+                                                            </Success>
+                                                          </CountTargetsAction>
+                                                        </Success>
+                                                      </CountTargetsAction>
+                                                    </Success>
+                                                  </CountTargetsAction>
+                                                </Failure>
+                                              </CountTargetsAction>
+                                            </Failure>
+                                          </CountTargetsAction>
+                                        </Failure>
+                                      </CountTargetsAction>
+                                    </Failure>
+                                  </CountTargetsAction>
+                                </Failure>
+                              </CountTargetsAction>
+                            </Failure>
+                          </CountTargetsAction>
+                        </Failure>
+                      </CountTargetsAction>
+                    </Failure>
+                  </CountTargetsAction>
+                  <NPCFollowAction npctag="visitorbathguest3" targettag="visitorbathstation" follow="false" forcewalk="true" priority="66"/>
+                </Success>
+              </CountTargetsAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </CountTargetsAction>
+      <WaitAction time="10"/>
+      <WaitAction time="45"/>
+      <GoTo name="nextround"/>
+      <OnRoundEndAction>
+        <SetDataAction identifier="visitorbathsales" value="0"/>
+      </OnRoundEndAction>
+    </ScriptedEvent>
+    <!-- started by the bathhouse counter while a resident staffs it -->
+    <ScriptedEvent identifier="visitorbathconversation">
+      <WaitAction time="5"/>
+      <Label name="beginning"/>
+      <ClearTagAction tag="triggerer_player"/>
+      <ConversationAction speakertag="visitorbathattendant" waitforinteraction="true" invokertag="triggerer_player" text="visitorbath.greeting" priority="0" endeventifinterrupted="false">
+        <Option text="visitorbath.session">
+          <CheckMoneyAction amount="75" targettag="triggerer_player">
+            <Success>
+              <MoneyAction amount="-75" targettag="triggerer_player"/>
+              <AfflictionAction affliction="drunk" strength="-100" targettag="triggerer_player"/>
+              <AfflictionAction affliction="psychosis" strength="-40" targettag="triggerer_player"/>
+              <ConversationAction speakertag="visitorbathattendant" waitforinteraction="false" targettag="triggerer_player" text="visitorbath.done" endeventifinterrupted="false">
+                <Option text="visitorbath.thanks" endconversation="true"/>
+              </ConversationAction>
+            </Success>
+            <Failure>
+              <ConversationAction speakertag="visitorbathattendant" waitforinteraction="false" targettag="triggerer_player" text="visitorbath.nomoney" endeventifinterrupted="false">
+                <Option text="visitorbath.later" endconversation="true"/>
+              </ConversationAction>
+            </Failure>
+          </CheckMoneyAction>
+        </Option>
+        <Option text="visitorbath.later" endconversation="true"/>
+      </ConversationAction>
+      <GoTo name="beginning"/>
+    </ScriptedEvent>
+  </EventPrefabs>
+  <EventSet identifier="outpostvisitors_testset" leveltype="outpost" locationtype="playeroutpost" allowatstart="true" minleveldifficulty="0" maxleveldifficulty="100" chooserandom="false" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" additive="true" selectalways="true">
+    <ScriptedEvent identifier="outpostvisitors_test"/>
+    <ScriptedEvent identifier="outpostvisitors_bar"/>
+    <ScriptedEvent identifier="outpostvisitors_bathhouse"/>
+  </EventSet>
+</Randomevents>
