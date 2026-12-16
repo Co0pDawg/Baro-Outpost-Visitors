@@ -1,267 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Randomevents>
   <EventPrefabs>
-    <ScriptedEvent identifier="outpostvisitors_test">
+    <ScriptedEvent identifier="outpostvisitors_main">
       <WaitAction time="3"/>
-      <RNGAction chance="0.1">
+      <!-- visitors aimed at a module only come when that module is built -->
+      <TagAction criteria="hull" tag="visitormischull" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="hull" tag="visitorcrewhull" submarinetype="Outpost" requiredmoduletag="ownedoutpostcrewmodule" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitormischull" minamount="1">
         <Success>
-          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-        </Success>
-        <Failure>
-          <RNGAction chance="0.25">
+          <RNGAction chance="0.1">
             <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
             </Success>
             <Failure>
-              <RNGAction chance="0.4">
+              <RNGAction chance="0.25">
                 <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                 </Success>
                 <Failure>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
                 </Failure>
               </RNGAction>
             </Failure>
           </RNGAction>
-        </Failure>
-      </RNGAction>
-      <RNGAction chance="0.1">
-        <Success>
-          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
         </Success>
-        <Failure>
-          <RNGAction chance="0.25">
+      </CountTargetsAction>
+      <CountTargetsAction targettag="visitormischull" minamount="1">
+        <Success>
+          <RNGAction chance="0.1">
             <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
             </Success>
             <Failure>
-              <RNGAction chance="0.4">
+              <RNGAction chance="0.25">
                 <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                 </Success>
                 <Failure>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
                 </Failure>
               </RNGAction>
             </Failure>
           </RNGAction>
-        </Failure>
-      </RNGAction>
-      <RNGAction chance="0.1">
-        <Success>
-          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
         </Success>
-        <Failure>
-          <RNGAction chance="0.25">
+      </CountTargetsAction>
+      <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+        <Success>
+          <RNGAction chance="0.1">
             <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
             </Success>
             <Failure>
-              <RNGAction chance="0.4">
+              <RNGAction chance="0.25">
                 <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
                 </Success>
                 <Failure>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                  <RNGAction chance="0.4">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Failure>
+                  </RNGAction>
                 </Failure>
               </RNGAction>
             </Failure>
           </RNGAction>
-        </Failure>
-      </RNGAction>
+        </Success>
+      </CountTargetsAction>
       <RNGAction chance="0.6">
         <Success>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-        </Success>
-      </RNGAction>
-      <RNGAction chance="0.4">
-        <Success>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-        </Success>
-      </RNGAction>
-      <RNGAction chance="0.2">
-        <Success>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-        </Success>
-      </RNGAction>
-      <ClearTagAction tag="visitorbarstationstaff"/>
-      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbarstation" chooserandom="true" tag="visitorbarstationstaff" continueifnotargetsfound="true"/>
-      <CountTargetsAction targettag="visitorbarstationstaff" minamount="1">
-        <Success>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.5">
+          <CountTargetsAction targettag="visitorcrewhull" minamount="1">
             <Success>
               <RNGAction chance="0.1">
                 <Success>
@@ -285,6 +110,232 @@
                   </RNGAction>
                 </Failure>
               </RNGAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </RNGAction>
+      <RNGAction chance="0.4">
+        <Success>
+          <CountTargetsAction targettag="visitormischull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </RNGAction>
+      <RNGAction chance="0.2">
+        <Success>
+          <CountTargetsAction targettag="visitormischull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+        </Success>
+      </RNGAction>
+      <ClearTagAction tag="visitorbarstationstaff"/>
+      <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbarstation" chooserandom="true" tag="visitorbarstationstaff" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorbarstationstaff" minamount="1">
+        <Success>
+          <CountTargetsAction targettag="visitormischull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitormischull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+          <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+            <Success>
+              <RNGAction chance="0.1">
+                <Success>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                </Success>
+                <Failure>
+                  <RNGAction chance="0.25">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.4">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Failure>
+              </RNGAction>
+            </Success>
+          </CountTargetsAction>
+          <RNGAction chance="0.5">
+            <Success>
+              <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+                <Success>
+                  <RNGAction chance="0.1">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.25">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <RNGAction chance="0.4">
+                            <Success>
+                              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                            </Success>
+                            <Failure>
+                              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                            </Failure>
+                          </RNGAction>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Success>
+              </CountTargetsAction>
             </Success>
           </RNGAction>
         </Success>
@@ -293,46 +344,24 @@
       <DwellerTagAction criteria="speciesname:human" DisallowDwellersWithCampaignInteraction="false" RequireWorkstation="visitorbathstation" chooserandom="true" tag="visitorbathstationstaff" continueifnotargetsfound="true"/>
       <CountTargetsAction targettag="visitorbathstationstaff" minamount="1">
         <Success>
-          <RNGAction chance="0.1">
-            <Success>
-              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-            </Success>
-            <Failure>
-              <RNGAction chance="0.25">
-                <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                </Success>
-                <Failure>
-                  <RNGAction chance="0.4">
-                    <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Success>
-                    <Failure>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
-                    </Failure>
-                  </RNGAction>
-                </Failure>
-              </RNGAction>
-            </Failure>
-          </RNGAction>
-          <RNGAction chance="0.5">
+          <CountTargetsAction targettag="visitormischull" minamount="1">
             <Success>
               <RNGAction chance="0.1">
                 <Success>
-                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                  <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                 </Success>
                 <Failure>
                   <RNGAction chance="0.25">
                     <Success>
-                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                     </Success>
                     <Failure>
                       <RNGAction chance="0.4">
                         <Success>
-                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                         </Success>
                         <Failure>
-                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostmiscmodule" continueiffailedtospawn="true"/>
                         </Failure>
                       </RNGAction>
                     </Failure>
@@ -340,12 +369,49 @@
                 </Failure>
               </RNGAction>
             </Success>
+          </CountTargetsAction>
+          <RNGAction chance="0.5">
+            <Success>
+              <CountTargetsAction targettag="visitorcrewhull" minamount="1">
+                <Success>
+                  <RNGAction chance="0.1">
+                    <Success>
+                      <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorvip" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                    </Success>
+                    <Failure>
+                      <RNGAction chance="0.25">
+                        <Success>
+                          <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorcrew" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                        </Success>
+                        <Failure>
+                          <RNGAction chance="0.4">
+                            <Success>
+                              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitorworker" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                            </Success>
+                            <Failure>
+                              <SpawnAction npcsetidentifier="outpostvisitors" npcidentifier="outpostvisitor" targettag="outpostvisitor" spawnlocation="Outpost" spawnpointtype="Human" targetmoduletags="ownedoutpostcrewmodule" continueiffailedtospawn="true"/>
+                            </Failure>
+                          </RNGAction>
+                        </Failure>
+                      </RNGAction>
+                    </Failure>
+                  </RNGAction>
+                </Success>
+              </CountTargetsAction>
+            </Success>
           </RNGAction>
         </Success>
       </CountTargetsAction>
       <WaitAction time="1"/>
       <AfflictionAction affliction="outpostvisitormark" strength="1" targettag="outpostvisitor"/>
-      <TagAction criteria="itemidentifier:op_clownjukebox" tag="visitorjukebox" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <!-- only the nightclub's jukebox: the bathhouse has one too -->
+      <TagAction criteria="hullname:nightclub" tag="visitorclubhull" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <TagAction criteria="itemidentifier:op_clownjukebox" tag="visitorjukeboxany" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
+      <CountTargetsAction targettag="visitorjukeboxany" hulltag="visitorclubhull" minamount="1">
+        <Success>
+          <CheckItemAction targettag="visitorjukeboxany" itemidentifiers="op_clownjukebox" hulltag="visitorclubhull" applytagtoitem="visitorjukebox"/>
+        </Success>
+      </CountTargetsAction>
       <TagAction criteria="itemidentifier:searchlight" tag="visitorclublights" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
       <TagAction criteria="itemidentifier:mediumspeaker" tag="visitordancefloor" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
       <TagAction criteria="itemidentifier:discoball;itemidentifier:bigspeaker;itemidentifier:mediumspeaker" tag="visitordancespot" submarinetype="Outpost" requiredmoduletag="ownedoutpostmiscmodule" continueifnotargetsfound="true"/>
@@ -355,7 +421,7 @@
       <StatusEffectAction targettag="visitorclublights">
         <StatusEffect target="This" targetitemcomponent="LightComponent" IsOn="true" setvalue="true"/>
       </StatusEffectAction>
-      <!-- a random part of the crowd dances three sets while a jukebox plays, then wanders off for a while -->
+      <!-- a random part of the crowd dances three sets while the nightclub's jukebox plays, then wanders off for a while -->
       <Label name="dance"/>
       <ClearTagAction tag="visitordancer"/>
       <TagAction criteria="eventtag:outpostvisitor" tag="visitordancer" choosepercentage="70" continueifnotargetsfound="true"/>
@@ -2612,14 +2678,13 @@
           </CountTargetsAction>
         </Success>
       </CountTargetsAction>
-      <WaitAction time="10"/>
-      <WaitAction time="45"/>
+      <WaitAction time="55"/>
       <GoTo name="nextround"/>
       <OnRoundEndAction>
         <SetDataAction identifier="visitorbathsales" value="0"/>
       </OnRoundEndAction>
     </ScriptedEvent>
-    <!-- started by the bathhouse counter while a resident staffs it -->
+    <!-- started by talking to the resident who staffs the Bathhouse Attendant Spot -->
     <ScriptedEvent identifier="visitorbathconversation">
       <WaitAction time="5"/>
       <Label name="beginning"/>
@@ -2647,8 +2712,8 @@
       <GoTo name="beginning"/>
     </ScriptedEvent>
   </EventPrefabs>
-  <EventSet identifier="outpostvisitors_testset" leveltype="outpost" locationtype="playeroutpost" allowatstart="true" minleveldifficulty="0" maxleveldifficulty="100" chooserandom="false" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" additive="true" selectalways="true">
-    <ScriptedEvent identifier="outpostvisitors_test"/>
+  <EventSet identifier="outpostvisitors_set" leveltype="outpost" locationtype="playeroutpost" allowatstart="true" minleveldifficulty="0" maxleveldifficulty="100" chooserandom="false" ignorecooldown="true" ignoreintensity="true" triggereventcooldown="false" additive="true" selectalways="true">
+    <ScriptedEvent identifier="outpostvisitors_main"/>
     <ScriptedEvent identifier="outpostvisitors_bar"/>
     <ScriptedEvent identifier="outpostvisitors_bathhouse"/>
   </EventSet>
