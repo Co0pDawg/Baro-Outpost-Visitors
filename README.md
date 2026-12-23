@@ -8,7 +8,7 @@ Bartender Spot or Bathhouse Attendant Spot.
 
 ## Get it
 
-Steam Workshop link to come. To install it from this repo, copy the `OutpostVisitors` folder into your Barotrauma
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857043225). To install it from this repo instead, copy the `OutpostVisitors` folder into your Barotrauma
 `LocalMods` folder, then enable it in **Settings → Mods**.
 
 Requirements:
