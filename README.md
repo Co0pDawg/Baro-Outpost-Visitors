@@ -96,3 +96,5 @@ Requirements:
 
 MIT for the mod, see [LICENSE](LICENSE). The game and DLC content it refers to stays with FakeFish and Undertow
 Games.
+
+<sub>🤖 Generated with [Claude Code](https://claude.com/claude-code), built with [Orc-istration](https://github.com/Co0pDawg/Orc-istration) 🧌 in [Orca ADE](https://github.com/stablyai/orca) 🐋</sub>
